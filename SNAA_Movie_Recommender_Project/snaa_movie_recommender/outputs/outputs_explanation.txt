@@ -1,0 +1,44 @@
+SNAA Movie Recommender - Outputs Explanation
+
+This file explains each of the generated files in the 'outputs' directory.
+
+--- 📊 VISUALIZATIONS (PNG FILES) ---
+
+1. 1_degree_distribution.png
+What it is: A plot showing the degree distribution (how many connections each movie has) in the similarity network.
+Explanation: It includes a linear plot and a log-log plot. In social network analysis (CO-1), if the log-log plot shows a straight, downward-sloping line, it proves the network is "scale-free" (follows a power law). This means a few movies are highly connected (hubs), while most have few connections.
+
+2. 2_centrality_dashboard.png
+What it is: A 4-panel dashboard of key network metrics distributions (CO-2).
+Explanation: 
+- PageRank: Shows the distribution of recursive importance (highly central movies pointing to them).
+- Betweenness: Shows how often a movie acts as a bridge or bottleneck between different clusters.
+- Closeness: Shows how "close" a movie is to all other movies in the network.
+- Influence Score: Shows the distribution of the final hybrid influence score used for recommendations.
+
+3. 3_community_analysis.png
+What it is: Two bar charts analyzing the structure and content of the network (CO-4).
+Explanation: The first chart shows the sizes of the different "communities" (clusters) detected using the Greedy Modularity algorithm. The second chart displays the overall frequency of movie genres across the entire network.
+
+4. 4_movie_network.png
+What it is: A beautiful network graph visualization of the top movies.
+Explanation: 
+- Nodes (circles) represent movies.
+- Node Size reflects its PageRank (bigger circle = higher network importance).
+- Node Color represents its Community (movies sharing the same color belong to the same cluster).
+- Edges (lines) represent the similarity weight between movies (thicker line = stronger similarity).
+
+5. 5_recommendation_breakdown.png
+What it is: A stacked bar chart breaking down the recommendations for a specific seed movie.
+Explanation: It shows exactly why the top 10 movies were recommended. It breaks the final score into its three core components: Graph Similarity (how close they are in the graph), Network Influence (their global importance), and Genre Overlap (shared genres).
+
+
+--- 📁 DATA FILES (CSV FILES) ---
+
+6. movie_metrics.csv
+What it is: A raw spreadsheet containing all computed mathematical metrics.
+Explanation: For every single movie in the graph, this file lists its exact scores for Degree, PageRank, Betweenness, Closeness, Eigenvector centrality, and its assigned Community ID.
+
+7. evaluation_results.csv
+What it is: A summary of the recommendation system's accuracy and performance (CO-5).
+Explanation: It contains overall metrics evaluating the system against real user ratings. It includes metrics like Precision@K (percentage of recommendations that were actually relevant), Recall@K, NDCG (which accounts for the ranking order of the recommendations), and MAP (Mean Average Precision).
